@@ -1,0 +1,37 @@
+{
+  "active": "dispatch-3",
+  "versions": [
+    {
+      "id": "dispatch-1",
+      "lineage": "dispatch",
+      "revision": 1,
+      "schema": "dispatch-v1",
+      "health": "healthy",
+      "threshold": 4
+    },
+    {
+      "id": "dispatch-2",
+      "lineage": "dispatch",
+      "revision": 2,
+      "schema": "dispatch-v1",
+      "health": "failed",
+      "threshold": 0
+    },
+    {
+      "id": "dispatch-3",
+      "lineage": "dispatch",
+      "revision": 3,
+      "schema": "dispatch-v2",
+      "health": "healthy",
+      "threshold": 3
+    },
+    {
+      "id": "inventory-7",
+      "lineage": "inventory",
+      "revision": 7,
+      "schema": "dispatch-v1",
+      "health": "healthy",
+      "threshold": 1
+    }
+  ]
+}
