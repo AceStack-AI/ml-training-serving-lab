@@ -20,6 +20,6 @@ The serving demo listens on `127.0.0.1:4198`. `GET /health` returns the current 
 
 Open the pinned scenario at [AceStack AI](https://acestack.ai/repository-interview). Work on the selected pipeline and retain the existing public interfaces. Explain one uncertainty in the synthetic evaluation.
 
-## Challenge · Reproduce evaluation without preprocessing leakage
+## Challenge · Restore compatibility after a serving incident
 
-The data is ordered by prediction date, yet input scaling and missing-value imputation use observations from after the cutoff. Fit them using only training records and reuse the fitted values for validation. Keep binary labels, fixed seed, date separation and independently computed held-out metrics. Report which transform parameters the training fold actually determined.
+The new active model expects a different feature schema. Requests for the prior schema are silently scored with the active model. Reject incompatible inputs. Restore the newest healthy earlier revision for the requested schema in the same lineage. Make a repeated rollback idempotent, preserve previous prediction evidence, and compare the frozen replay before and after rollback.

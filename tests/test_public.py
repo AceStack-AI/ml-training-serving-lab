@@ -1,9 +1,13 @@
 from unittest import TestCase
-from ml_lab.dataset import rows
-from ml_lab.train import train_and_evaluate
+from ml_lab.dataset import fixture
+from ml_lab.registry import Registry
+from ml_lab.serve import Scorer
 
 
-class FitDoesNotSeeHoldout(TestCase):
-    def test_holdout_values_do_not_shift_training_imputation(self):
-        experiment = train_and_evaluate(rows(), "2026-05-06")
-        self.assertEqual(experiment["transform"]["center"], 3.5)
+class ServingRequiresItsOwnSchema(TestCase):
+    def test_an_incompatible_request_waits_for_a_compatible_model(self):
+        config = fixture("registry")
+        scorer = Scorer(Registry(config["versions"], config["active"]))
+        with self.assertRaisesRegex(ValueError, "schema"):
+            scorer.predict("dispatch-v1", {"package_count": 7})
+        self.assertEqual(scorer.attempts, [])
